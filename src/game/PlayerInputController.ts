@@ -924,8 +924,8 @@ export class PlayerInputController {
           return;
         }
 
-        // Disable building at spawn (5 block radius)
-        if (Math.abs(hitResult.prevPos.x) <= 5 && Math.abs(hitResult.prevPos.z) <= 5) {
+        // Disable building at spawn (5 block radius) for SkyCastles or other modes if needed, but not SummerLab
+        if (!this.player.world.isSummerLab && Math.abs(hitResult.prevPos.x) <= 5 && Math.abs(hitResult.prevPos.z) <= 5) {
           return;
         }
 

@@ -1,5 +1,5 @@
 {
-  "name": "starplex.io",
-  "description": "A Minecraft-style voxel sandbox game ",
+  "name": "Skyblock",
+  "description": "A Minecraft-style voxel game featuring a small classic Skyblock island where you can build and survive.",
   "requestFramePermissions": []
 }

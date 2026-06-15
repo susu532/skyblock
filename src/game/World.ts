@@ -112,12 +112,7 @@ export class World {
     
     const summerLabPhase = getSummerLabPhase();
 
-    let texture: THREE.Texture;
-    if (this.isSummerLab && summerLabPhase !== 2 && summerLabPhase !== 3) {
-      texture = createSummerLabTextureAtlas();
-    } else {
-      texture = createTextureAtlas();
-    }
+    let texture: THREE.Texture = createTextureAtlas();
 
     const hwConcurrency = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 4;
     const isMobileDevice = typeof window !== 'undefined' && 
@@ -1127,29 +1122,6 @@ export class World {
     const fx = Math.floor(x);
     const fz = Math.floor(z);
     
-    if (this.isSummerLab) {
-      const summerLabPhase = getSummerLabPhase();
-      if (summerLabPhase === 3) return true;
-
-      // We can't rely completely on Date.now() client-side perfectly synced, but we can do our best.
-      // Protect all spawn areas from being built on since they are small 5x5 zones.
-      if (summerLabPhase === 1) {
-          if (Math.abs(fx - 0) <= 2 && Math.abs(fz - 35) <= 2) return true; // Water park
-      } else if (summerLabPhase === 2) {
-          if (Math.abs(fx - 0) <= 2 && Math.abs(fz - 0) <= 2) return true;  // Happy Island
-      } else {
-          if (Math.abs(fx - 0) <= 2 && Math.abs(fz - 25) <= 2) return true; // Classic
-      }
-      
-      let initialBlock = 0;
-      if (summerLabPhase === 1) initialBlock = getWaterParkBlock(fx, Math.floor(y), fz);
-      else if (summerLabPhase === 2) initialBlock = getHappyIslandBlock(fx, Math.floor(y), fz);
-      else if (summerLabPhase === 3) initialBlock = getBackroomsBlock(fx, Math.floor(y), fz);
-      else initialBlock = getSummerLabBlock(fx, Math.floor(y), fz);
-      
-      if (initialBlock !== 0 && initialBlock !== BLOCK.AIR) return true;
-    }
-
     const absX = Math.abs(fx);
     const absZ = Math.abs(fz);
     
@@ -1160,6 +1132,10 @@ export class World {
 
     const key = `${Math.floor(x)},${Math.floor(y)},${Math.floor(z)}`;
     const currentBlock = this.getBlock(x, y, z);
+
+    if (this.isSummerLab) {
+      if (currentBlock === 2) return true; // GRASS block
+    }
 
     if (this.isSkyCastles) {
       if (skycastlesBakedBlocks.has(key)) {
@@ -1482,12 +1458,7 @@ export class World {
 
     const summerLabPhase = getSummerLabPhase();
 
-    let texture: THREE.Texture;
-    if (this.isSummerLab && summerLabPhase !== 2 && summerLabPhase !== 3) {
-      texture = createSummerLabTextureAtlas();
-    } else {
-      texture = createTextureAtlas();
-    }
+    let texture: THREE.Texture = createTextureAtlas();
     
     if (this.opaqueMaterial) {
       this.opaqueMaterial.map = texture;

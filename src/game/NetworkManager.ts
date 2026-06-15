@@ -248,8 +248,8 @@ export class NetworkManager {
 
     try {
       const region = settingsManager.getSettings().serverRegion || 'auto';
-      const euUrl = getSecureBackendUrl("https://summerlab-server-hhnw.onrender.com");
-      const usUrl = getSecureBackendUrl("https://summerlab-server-hhnw.onrender.com");
+      const euUrl = getSecureBackendUrl("https://skyblock-server-siqa.onrender.com");
+      const usUrl = getSecureBackendUrl("https://skyblock-server-siqa.onrender.comnrender.com");
       let baseUrl = euUrl;
 
       // Early environment check - fail fast if not allowed
@@ -373,7 +373,7 @@ export class NetworkManager {
     useGameStore.getState().setCurrentMode(serverName.split("_")[0] || "summerlab");
     useGameStore.getState().setServerId(serverName);
 
-    const backendUrl = this.currentBackendUrl || getSecureBackendUrl("https://summerlab-server-hhnw.onrender.com");
+    const backendUrl = this.currentBackendUrl || getSecureBackendUrl("https://skyblock-server-siqa.onrender.com");
     const wsUrl = backendUrl.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:');
     this.socket = new FakeClientSocket(`${wsUrl}/ws/${serverName}`);
     

@@ -456,16 +456,7 @@ export class Player {
           itemsAdded = true;
         }
       } else if (modeWithoutNum === "summerlab") {
-        const summerLabPhase = getSummerLabPhase();
-        if (
-          !wasDead &&
-          getInventoryCount(ItemType.FLUID_CHOCOLATE_HOSE) === 0 &&
-          getInventoryCount(ItemType.BOW) === 0 && 
-            getInventoryCount(ItemType.WASHING_HOSE) === 0 && 
-            !this.inventory.isBuilder
-        ) {
-          window.dispatchEvent(new CustomEvent("triggerChooseRole"));
-        }
+        // No role trigger
       }
 
       if (itemsAdded) {
@@ -646,8 +637,8 @@ export class Player {
     // Prevent breaking the chest
     if (isSkyCastles && pos.x === 5 && pos.y === 66 && pos.z === 190) return;
 
-    // Disable block breaking at spawn (5 block radius)
-    if (Math.abs(pos.x) <= 5 && Math.abs(pos.z) <= 5) return;
+    // Disable block breaking at spawn for SkyCastles (if needed) but not elsewhere
+    if (isSkyCastles && Math.abs(pos.x) <= 5 && Math.abs(pos.z) <= 5) return;
 
     const success = this.world.setBlock(
       pos.x,

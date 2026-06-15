@@ -819,14 +819,7 @@ export class RemotePlayer {
         uvAttribute.needsUpdate = true;
 
         if (!(mesh.material as THREE.MeshStandardMaterial).map) {
-          const isSummerLab = new URLSearchParams(window.location.search)
-            .get("server")
-            ?.startsWith("summerlab");
-          const summerLabPhase = getSummerLabPhase();
-          const useSummerLabAtlas = isSummerLab && (summerLabPhase !== 2 && summerLabPhase !== 3);
-          (mesh.material as THREE.MeshStandardMaterial).map = useSummerLabAtlas
-            ? createSummerLabTextureAtlas()
-            : createTextureAtlas();
+          (mesh.material as THREE.MeshStandardMaterial).map = createTextureAtlas();
         }
       }
     }

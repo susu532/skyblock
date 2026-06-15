@@ -692,10 +692,7 @@ export class PlayerRenderer {
     this.fpArmMesh.rotation.set(0.4, -0.2, 0.1);
 
     const blockGeo = new THREE.BoxGeometry(0.4, 0.4, 0.4);
-    const summerLabPhase = getSummerLabPhase();
-    const texture = this.player.world.isSummerLab && (summerLabPhase !== 2 && summerLabPhase !== 3)
-      ? createSummerLabTextureAtlas()
-      : createTextureAtlas();
+    const texture = createTextureAtlas();
     const blockMat = isPerformance
       ? new THREE.MeshBasicMaterial({
           map: texture,
@@ -743,10 +740,7 @@ export class PlayerRenderer {
     this.fpOffHandArmMesh.rotation.set(0.4, 0.2, -0.1);
 
     const blockGeo2 = new THREE.BoxGeometry(0.4, 0.4, 0.4);
-    const summerLabPhase2 = getSummerLabPhase();
-    const texture2 = this.player.world.isSummerLab && (summerLabPhase2 !== 2 && summerLabPhase2 !== 3)
-      ? createSummerLabTextureAtlas()
-      : createTextureAtlas();
+    const texture2 = createTextureAtlas();
     const blockMat2 = isPerformance
       ? new THREE.MeshBasicMaterial({
           map: texture2,
@@ -820,10 +814,7 @@ export class PlayerRenderer {
 
     // Ensure block textures are up to date on rotation
     if (mesh.material || blockMesh.material) {
-        const isSummerLab = this.player.world.isSummerLab;
-        const summerLabPhase = getSummerLabPhase();
-        const useSummerLabAtlas = isSummerLab && (summerLabPhase !== 2 && summerLabPhase !== 3);
-        const texture = useSummerLabAtlas ? createSummerLabTextureAtlas() : createTextureAtlas();
+        const texture = createTextureAtlas();
         
         if (mesh.material) {
            (mesh.material as THREE.MeshStandardMaterial).map = texture;
@@ -1031,10 +1022,7 @@ export class PlayerRenderer {
         uvAttribute.needsUpdate = true;
 
         if (!(mesh.material as THREE.MeshStandardMaterial).map) {
-          const summerLabPhase = getSummerLabPhase();
-          (mesh.material as THREE.MeshStandardMaterial).map = (this.player.world.isSummerLab && (summerLabPhase !== 2 && summerLabPhase !== 3))
-            ? createSummerLabTextureAtlas()
-            : createTextureAtlas();
+          (mesh.material as THREE.MeshStandardMaterial).map = createTextureAtlas();
         }
       } else {
         mesh.visible = false;

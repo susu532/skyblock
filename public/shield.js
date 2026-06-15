@@ -145,8 +145,7 @@
   // ===== 10. DOMAIN LOCK =====
   var _allowedHosts = [
     'summerlab.vercel.app',
-    'summerlab-server.onrender.com',
-    'summerlab-server-hhnw.onrender.com',
+    'skyblock-server-siqa.onrender.com',
     'crazygames.com',
     '1001juegos.com',
     'speelspelletjes.nl',
